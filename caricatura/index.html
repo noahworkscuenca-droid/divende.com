@@ -77,6 +77,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .trab-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
 .trab-h h2{font-size:clamp(38px,5vw,64px);line-height:1}
 .trab-h p{margin:8px 0 0;max-width:46ch;color:var(--mut);font-weight:500}
+.taller-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:30px;padding:20px 24px;border:var(--bw) solid var(--ink);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
+.taller-go p{margin:0;max-width:52ch;font-weight:600;font-size:18px}
 .desk{position:relative;height:min(760px,92vh);min-height:560px;border:var(--bw) solid var(--ink);border-radius:26px;background:var(--card);background-image:linear-gradient(rgba(27,31,20,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(27,31,20,.07) 1px,transparent 1px);background-size:44px 44px;box-shadow:var(--shL);overflow:hidden;transition:height .7s cubic-bezier(.6,0,.2,1)}
 .dark{position:absolute;inset:0;background:var(--night);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px;clip-path:circle(0% at var(--fx,50%) var(--fy,50%));transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
 .desk.caos .dark{clip-path:circle(150% at var(--fx,50%) var(--fy,50%))}
@@ -357,6 +359,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </div>
         <div class="wave" aria-hidden="true" id="wave"></div>
       </div>
+    </div>
+    <div class="taller-go" id="tallerGo">
+      <p>Algunas de estas piezas son apps. ¿Querés ver cómo se hicieron, con bocetos y diseños descartados?</p>
+      <a class="btn pri" href="/taller/">Entrar al taller →</a>
     </div>
   </div>
 </section>
@@ -883,14 +889,15 @@ function Rano(host, opts) {
       var id = en.target.id; if (!en.isIntersecting || dichos[id]) return; dichos[id] = 1;
       if (id === 'trabajos' && mode === 'cerrada') rano.think('Hay bastante material acá. Hacé clic para abrirlo.');
       if (id === 'servicios') rano.wave('Estos son los servicios en los que Noah te puede dar una mano.');
+      if (id === 'tallerGo') rano.think('¿Querés ver cómo se hicieron? Entrá al taller.');
       if (id === 'strip') rano.croak('¡Esa rana de ahí tiene futuro en el diseño!');
     }); }, { threshold: .35 });
-    ['trabajos', 'servicios'].forEach(function (id) { io2.observe(document.getElementById(id)); });
+    ['trabajos', 'servicios', 'tallerGo'].forEach(function (id) { io2.observe(document.getElementById(id)); });
     var strip = document.getElementById('strip'); strip.id = 'strip'; io2.observe(strip);
 
     /* Dedi se corre para no tapar lo que se lee */
     var host = $('#rano');
-    var IMP = 'p,h1,h2,h3,a,button,li,code,.paper,.sticker,.bub,.chat,.tag,figure,.folder,.hint,.strip,.mail,.keybox';
+    var IMP = 'p,h1,h2,h3,a,button,li,code,.paper,.sticker,.bub,.chat,.tag,figure,.folder,.hint,.strip,.mail,.keybox,.taller-go';
     function tapa(x, y, w, h) {
       var n = 0;
       for (var i = 1; i <= 3; i++) for (var j = 1; j <= 3; j++) {

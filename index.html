@@ -298,6 +298,11 @@ html[data-estilo="caricatura"] .sv-det .arr button{border:3px solid var(--bc)}
 .trabajos{padding-top:110px;padding-bottom:110px;background:var(--bg2)}
 html[data-estilo="caricatura"] .trabajos{border-top:3px solid var(--bc);border-bottom:3px solid var(--bc)}
 .trabajos .sub{margin:14px 0 44px;font-size:19px;color:var(--mut)}
+.taller-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:44px}
+.taller-go p{margin:0;max-width:52ch;color:var(--mut);font-size:18px}
+html[data-estilo="editorial"] .taller-go{padding-top:18px;border-top:3px solid var(--line)}
+html[data-estilo="editorial"] .taller-go p{font-style:italic}
+html[data-estilo="terminal"] .taller-go p{color:var(--acc);font-size:22px}
 .tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px) 180px;align-items:center;gap:32px;width:100%;padding:24px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;text-decoration:none;color:var(--ink)}
 .tb .nm{display:flex;align-items:center;gap:22px}
 .tb .sw{flex:none;width:60px;height:60px;border-radius:14px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
@@ -687,6 +692,14 @@ html[data-estilo="terminal"] .sw-btn{background:#050805;font-size:22px;font-weig
     <span class="d">Nació de una hoja de Excel de ahorro: proyecta tu capital con aportes e inflación, año por año.</span>
     <span class="st">Probar la calculadora</span>
   </button>
+  <div class="taller-go" data-rv>
+    <p class="o-noche">Detrás de cada app hay bocetos, decisiones y diseños que quedaron en el camino.</p>
+    <p class="o-edi">Continúa en el taller: el proceso completo de Ticksy y Deep Expenses, con los diseños descartados.</p>
+    <p class="o-ter">$ ls taller/<br>ticksy/&nbsp;&nbsp;deep-expenses/</p>
+    <a class="btn pri o-noche" href="/taller/">Ver cómo se hicieron →</a>
+    <a class="btn o-edi" href="/taller/">Leer el proceso completo →</a>
+    <a class="btn pri o-ter" href="/taller/">$ cd taller/</a>
+  </div>
 </section>
 
 <!-- ================= Proceso ================= -->
