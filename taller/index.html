@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="El taller de Divende: cómo se hicieron Ticksy y Deep Expenses, del problema a los bocetos, los diseños descartados y la construcción.">
+<meta name="description" content="El taller de Divende: cómo se hicieron Ticksy y Deep Expenses, y el antes y después del rediseño de Nunu Foods.">
 <link rel="icon" href="/favicon.png">
 <title>Taller de Divende</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Fredoka:wght@600;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@600;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* Layout: una mesa de taller. Arriba el índice de proyectos; cada proyecto es un banco de trabajo con su propia paleta: la muestra a la izquierda y el proceso, paso a paso, a la derecha */
 :root{
@@ -45,7 +45,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero h1{margin-top:14px;font-size:clamp(48px,8vw,112px);line-height:.92}
 .hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:56ch;margin:22px 0 0;font-size:clamp(18px,1.7vw,21px);color:var(--mut)}
-.idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
 .pc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:end;min-height:200px;padding:24px;border-radius:22px;text-decoration:none;overflow:hidden;transition:transform .25s}
 .pc:hover{transform:translateY(-4px)}
 .pc .n{grid-column:1/-1;align-self:start;display:flex;justify-content:space-between;gap:10px}
@@ -56,6 +56,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pc-tk .go{background:#7CE3A2;color:#0A0F0C}.pc-tk p,.pc-tk .mono{color:#9DB5A6}
 .pc-de{background:#D83A1E;color:#FFE9C7}
 .pc-de h2{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.03em}
+.pc-nu{background:#0F2418 url(img/nunu-d-hero.webp) right center/cover;color:#EEF3E6;border:1px solid #244031}
+.pc-nu::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0F2418 35%,rgba(15,36,24,.55))}
+.pc-nu>*{position:relative}
+.pc-nu h2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;text-transform:uppercase}
+.pc-nu .go{background:#B6E25A;color:#0F2418}.pc-nu p,.pc-nu .mono{color:#9FB595}
 .pc-de .go{background:#FFE9C7;color:#4A0F05}.pc-de p,.pc-de .mono{color:#FFD9C9}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:500 11.5px var(--fM);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .chip i{width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -200,6 +205,72 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cards.one .dz-shot{padding:16px 22px}
 .cards.one .why{font-size:16px}
 
+
+/* ---------- Nunu Foods (rediseño web) ---------- */
+.c-nu{--n-bg:#0F2418;--n-card:#132C1E;--n-line:#244031;--n-ink:#EEF3E6;--n-mut:#9FB595;--n-acc:#B6E25A;background:var(--n-bg);color:var(--n-ink);font-family:Archivo,system-ui,sans-serif}
+.c-nu h2,.c-nu h3,.nu-h{font-family:Archivo,system-ui,sans-serif;font-weight:900;font-stretch:72%;text-transform:uppercase;letter-spacing:-.01em}
+.c-nu .case-h h2{line-height:.88}
+.c-nu .lead,.c-nu .step p,.c-nu .cap{color:var(--n-mut)}
+.c-nu .chip{border:1px solid var(--n-line);color:var(--n-acc)}
+.c-nu .step{background:var(--n-card);border:1px solid var(--n-line)}
+.c-nu .num{color:var(--n-acc);font-stretch:72%}
+.c-nu .stack span,.c-nu .flow b{background:#183626;border:1px solid var(--n-line)}
+@media (min-width:981px){.c-nu .step.act{border-color:#4E7A35;box-shadow:0 20px 40px -28px rgba(182,226,90,.35)}}
+/* antes / después */
+.ba-wrap{margin-top:56px}
+.ba-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ba-top h3{font-size:clamp(30px,3.6vw,48px);line-height:.9}
+.ba-top p{margin:6px 0 0;color:var(--n-mut);max-width:52ch}
+.ba{--x:50%;position:relative;aspect-ratio:1303/590;border-radius:16px;overflow:hidden;border:1px solid var(--n-line);background:#0A1A11;user-select:none;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.ba>.lay{position:absolute;inset:0}
+.ba img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ba .before{clip-path:inset(0 calc(100% - var(--x)) 0 0);z-index:2}
+.ba .tagb{position:absolute;bottom:14px;z-index:3;padding:5px 12px;border-radius:999px;font:600 12px var(--fM);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.ba .tagb.l{left:14px;background:#F2EFE6;color:#3A3A3A}
+.ba .tagb.r{right:14px;background:var(--n-acc);color:var(--n-bg)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--n-acc);z-index:4;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--n-acc);color:var(--n-bg);display:flex;align-items:center;justify-content:center;font:800 18px Archivo,sans-serif;z-index:5;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.ba input:focus-visible+.knob{outline:3px solid #fff;outline-offset:3px}
+.old{padding-top:clamp(30px,4.4vw,52px);background:#F2EFE6;color:#3A3A3A;font-family:Georgia,'Times New Roman',serif;display:flex;flex-direction:column}
+.old .ob{display:flex;justify-content:space-between;align-items:center;padding:3% 4%;border-bottom:1px solid #D9D4C7;font:600 clamp(9px,1.05vw,14px) Arial,sans-serif;letter-spacing:.06em}
+.old .ob span{display:flex;gap:2.2vw}
+.old .oc{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;padding:4%;gap:1.4vw}
+.old .oc b{font:700 clamp(18px,3vw,44px) Arial,sans-serif;letter-spacing:.08em}
+.old .oc i{font-size:clamp(10px,1.2vw,16px)}
+.old .op{display:flex;gap:1.2vw;flex-wrap:wrap;justify-content:center;font:clamp(8px,.95vw,13px) Arial,sans-serif}
+.old .op em{font-style:normal;padding:.6vw 1vw;border:1px solid #CFC8B8;background:#fff}
+.old .of{padding:2% 4%;border-top:1px solid #D9D4C7;font:clamp(8px,.9vw,12px) Arial,sans-serif;color:#777;display:flex;justify-content:space-between}
+.old .pend{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);padding:6px 12px;border:1.5px dashed #B0261D;color:#B0261D;font:600 clamp(9px,1vw,12px) var(--fM);letter-spacing:.06em;text-transform:uppercase;background:#FFF8EE;white-space:nowrap}
+.diff{display:grid;margin-top:28px;border-top:1px solid var(--n-line)}
+.diff>div{display:grid;grid-template-columns:150px minmax(0,1fr) 30px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--n-line)}
+.diff .k{font:500 12px var(--fM);letter-spacing:.1em;text-transform:uppercase;color:var(--n-acc)}
+.diff .a{color:var(--n-mut);text-decoration:line-through;text-decoration-color:rgba(159,181,149,.5)}
+.diff .ar{color:var(--n-acc);font-weight:800;text-align:center}
+.diff .d{font-weight:600}
+/* navegador con capturas */
+.bench.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.nu-frame{border-radius:14px;overflow:hidden;border:1px solid var(--n-line);background:var(--n-card);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.nu-chrome{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid var(--n-line)}
+.nu-chrome i{width:10px;height:10px;border-radius:50%;background:#2F5040}
+.nu-chrome em{margin-left:10px;padding:3px 12px;border-radius:999px;background:#0C1E14;font:500 11.5px var(--fM);font-style:normal;color:var(--n-mut)}
+.nu-shots{position:relative;aspect-ratio:1440/900;background:#0A1A11}
+.nu-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.nu-shots img.on{opacity:1;transform:none}
+.nu-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nu-tabs button{border:1px solid var(--n-line);background:none;color:var(--n-mut);border-radius:999px;padding:7px 12px;font:500 12px var(--fM);letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
+.nu-tabs button[aria-selected="true"]{background:var(--n-acc);border-color:var(--n-acc);color:var(--n-bg)}
+.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.props figure{margin:0;display:grid;gap:6px}
+.props img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--n-line)}
+.props figcaption{font:500 12px var(--fM);color:var(--n-mut)}
+.props figcaption b{display:block;font:800 15px Archivo,sans-serif;font-stretch:80%;text-transform:uppercase;color:var(--n-ink)}
+.props .sel img{outline:2px solid var(--n-acc);outline-offset:2px}
+.phones{display:flex;gap:14px}
+.phones img{width:min(150px,40%);border-radius:22px;border:5px solid #07130C;box-shadow:0 18px 30px -16px rgba(0,0,0,.7)}
+@media (max-width:980px){.diff>div{grid-template-columns:1fr;gap:4px}.diff .ar{display:none}.bench.wide{grid-template-columns:1fr}.c-nu .stick{max-width:none}}
+@media (max-width:640px){.props{grid-template-columns:1fr 1fr 1fr;gap:6px}.props figcaption{font-size:10px}.props figcaption b{font-size:12px}}
+
 /* Lightbox */
 .lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
 .lb::backdrop{background:rgba(20,6,2,.78);backdrop-filter:blur(6px)}
@@ -288,12 +359,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* piezas internas de cada paso */
 .js .flow>*,.js .stack span,.js .ways div,.js .sw span{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(.35s + var(--i,0)*.08s)}
 .js .on .flow>*,.js .on .stack span,.js .on .ways div,.js .on .sw span{opacity:1;transform:none}
+.js .props figure,.js .phones img,.js .diff>div{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.3s + var(--i,0)*.1s)}
+.js .on .props figure,.js .on .phones img,.js .on .diff>div{opacity:1;transform:none}
+.js .on .phones img:nth-child(2){transform:translateY(24px)}
 .js .sk .scr{clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);transition-delay:calc(.3s + var(--i,0)*.15s)}
 .js .on .sk .scr{clip-path:inset(0 0 0 0)}
 .js .sk .scr i{transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.8s + var(--i,0)*.06s)}
 .js .on .sk .scr i{transform:none}
 
 @media (max-width:980px){
+  .idx{grid-template-columns:1fr 1fr}
   .bench{grid-template-columns:1fr}
   .round{grid-template-columns:1fr;gap:16px}
   .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px 2px;margin-right:-16px;scrollbar-width:thin}
@@ -377,7 +452,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="in">
     <div class="mono k">El taller</div>
     <h1><span class="w"><span style="--i:0">Así</span></span> <span class="w"><span style="--i:1">se</span></span> <span class="w"><span style="--i:2">hacen</span></span> <b><span class="w"><span style="--i:3">las</span></span> <span class="w"><span style="--i:4">cosas</span></span></b> <span class="w"><span style="--i:5">acá.</span></span></h1>
-    <p>No solo el resultado: el problema que había, las primeras ideas, las decisiones de diseño y cómo se construyó. Cada proyecto tiene una muestra que podés probar.</p>
+    <p>No solo el resultado: el problema que había, las primeras ideas, las decisiones de diseño y cómo se construyó. Apps hechas desde cero y sitios rediseñados, con su antes y después.</p>
     <div class="idx">
       <a class="pc pc-tk" href="#ticksy" style="--i:0">
         <div class="n"><span class="mono">App · 01</span><span class="chip" style="border:1px solid #1F3A2B;color:#7CE3A2"><i></i>En uso real</span></div>
@@ -387,6 +462,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a class="pc pc-de" href="#deep-expenses" style="--i:1">
         <div class="n"><span class="mono">App · 02</span><span class="chip" style="border:1px solid rgba(255,233,199,.5);color:#FFE9C7"><i></i>En rediseño</span></div>
         <div><h2>Deep Expenses</h2><p>Presupuesto diario, gastos, fijos y deudas en colones.</p></div>
+        <span class="go" aria-hidden="true">↓</span>
+      </a>
+      <a class="pc pc-nu" href="#nunu" style="--i:2">
+        <div class="n"><span class="mono">Web · 03</span><span class="chip" style="border:1px solid #244031;color:#B6E25A"><i></i>Por lanzar</span></div>
+        <div><h2>Nunu Foods</h2><p>Antes y después de una tienda de meriendas naturales.</p></div>
         <span class="go" aria-hidden="true">↓</span>
       </a>
     </div>
@@ -1073,6 +1153,84 @@ body{margin:0}
   </div>
 </dialog>
 
+
+<!-- ============ NUNU FOODS ============ -->
+<section class="case c-nu wrap" id="nunu">
+  <div class="in">
+    <div class="case-h">
+      <div><div class="mono" style="color:var(--n-acc)">Web · 03 · Rediseño</div><h2 style="margin-top:12px">Nunu Foods</h2></div>
+      <div class="facts"><span class="chip"><i></i>Por lanzar</span><span class="chip">Rediseño</span><span class="chip">Tienda en línea</span><span class="chip">WhatsApp + SINPE</span></div>
+      <p class="lead">Una empresa familiar de San Pedro que hace barras de frutas y nueces, bites, chips de kale y muesli. Su sitio era un WordPress de 2018 con una portada hecha de un solo banner y una tienda genérica. Lo rehice de cero: en español tico, con fotos de Costa Rica y un pedido que se cierra por WhatsApp y SINPE. El sitio nuevo sale en cuanto quede configurado el pago con tarjeta.</p>
+    </div>
+
+    <div class="ba-wrap" data-r>
+      <div class="ba-top"><div><div class="mono" style="color:var(--n-acc)">Antes y después</div><h3 class="nu-h" style="margin-top:8px">Arrastrá para comparar</h3></div><p>El sitio que está hoy en línea contra el nuevo, que sale pronto. Mismos productos: cambia cómo se cuenta y qué tan fácil es comprar.</p></div>
+      <div class="ba" id="ba">
+        <div class="lay after"><img src="img/nunu-despues.webp" alt="El sitio nuevo de Nunu Foods: fondo verde bosque, titular Energía 100% natural para donde vayás y una barra frente a un volcán" loading="lazy"></div>
+        <div class="lay before" id="baBefore">
+          <img src="img/nunu-antes.webp" alt="El sitio anterior de Nunu Foods: menú Inicio, Nosotros, Productos, Contacto y un banner con barras sobre fondo verde y el texto El snack favorito de los padres">
+        </div>
+        <span class="tagb l">Antes</span><span class="tagb r">Después · por lanzar</span>
+        <span class="bar"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar el sitio anterior con el nuevo" id="baIn"><span class="knob" aria-hidden="true">⇆</span>
+      </div>
+      <div class="diff">
+        <div><span class="k">Portada</span><span class="a">Un banner de imagen con el texto pegado y ningún botón para comprar</span><span class="ar">→</span><span class="d">Titular de verdad, qué venden en una línea y dos botones: Comprar ahora y Nuestra historia</span></div>
+        <div><span class="k">Tono</span><span class="a">Textos de catálogo</span><span class="ar">→</span><span class="d">Español tico con voseo: “Elegí tu merienda”</span></div>
+        <div><span class="k">Comprar</span><span class="a">Tienda genérica de WordPress con “Mi Cuenta”</span><span class="ar">→</span><span class="d">Carrito sin crear cuenta que arma el pedido y lo cierra por WhatsApp y SINPE Móvil</span></div>
+        <div><span class="k">Producto</span><span class="a">Nombre y precio</span><span class="ar">→</span><span class="d">Página por producto con ingredientes, alérgenos y valor nutritivo</span></div>
+        <div><span class="k">Historia</span><span class="a">Un párrafo corto</span><span class="ar">→</span><span class="d">La historia de Melissa con foto, misión, visión y valores</span></div>
+        <div><span class="k">Confianza</span><span class="a">© 2018 en el pie</span><span class="ar">→</span><span class="d">Garantías, preguntas frecuentes, términos, privacidad y envíos</span></div>
+      </div>
+    </div>
+
+    <div class="bench wide">
+      <div class="stick">
+        <div class="nu-frame">
+          <div class="nu-chrome"><i></i><i></i><i></i><em>nunufoods.com</em></div>
+          <div class="nu-shots" id="nuShots">
+            <img class="on" data-nu="hero" src="img/nunu-d-hero.webp" alt="Portada del sitio nuevo">
+            <img data-nu="tienda" src="img/nunu-d-tienda.webp" alt="La tienda con filtros por categoría y la caja mixta destacada" loading="lazy">
+            <img data-nu="producto" src="img/nunu-d-producto.webp" alt="Página de producto con precio, etiquetas y valor nutritivo" loading="lazy">
+            <img data-nu="pedir" src="img/nunu-d-pedir.webp" alt="Sección Cómo pedir en tres pasos" loading="lazy">
+            <img data-nu="historia" src="img/nunu-d-historia.webp" alt="La historia de Melissa, fundadora" loading="lazy">
+          </div>
+        </div>
+        <div class="nu-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-nu="hero">Portada</button><button role="tab" aria-selected="false" data-nu="tienda">Tienda</button><button role="tab" aria-selected="false" data-nu="producto">Producto</button><button role="tab" aria-selected="false" data-nu="pedir">Cómo pedir</button><button role="tab" aria-selected="false" data-nu="historia">Historia</button>
+        </div>
+        <p class="cap" style="text-align:left">Capturas del sitio nuevo.</p>
+      </div>
+      <div class="steps">
+        <article class="step" data-go="nu:hero"><span class="num">01</span><h3>Lo que había</h3>
+          <p>Un WordPress de 2018. La portada era un banner de imagen con el texto pegado en la foto y sin ningún botón para comprar. La tienda era la genérica del tema, y de cada producto solo se veía el nombre y el precio.</p>
+          <div class="art flow"><b>Banner de imagen</b><em>+</em><b>Tienda genérica</b><em>+</em><b>© 2018</b><em>=</em><b>No invitaba a comprar</b></div>
+        </article>
+        <article class="step" data-go="nu:hero"><span class="num">02</span><h3>Tres direcciones</h3>
+          <p>Antes de construir propuse tres personalidades con las fotos y empaques reales: Empaque (los colores de cada barra), Sendero (Nunu como combustible para la aventura tica) y Etiqueta (la tabla nutricional como estética).</p>
+          <div class="art props"><figure><img src="img/nunu-prop-A.webp" alt="Propuesta A, Empaque" loading="lazy"><figcaption><b>A · Empaque</b>alegre, de marca</figcaption></figure><figure class="sel"><img src="img/nunu-prop-B.webp" alt="Propuesta B, Sendero" loading="lazy"><figcaption><b>B · Sendero</b>la base final</figcaption></figure><figure><img src="img/nunu-prop-C.webp" alt="Propuesta C, Etiqueta" loading="lazy"><figcaption><b>C · Etiqueta</b>sobria</figcaption></figure></div>
+        </article>
+        <article class="step" data-go="nu:tienda"><span class="num">03</span><h3>La versión final</h3>
+          <p>Sendero como base: verde bosque, lima y Archivo condensada, con la foto de la barra en el volcán. De Etiqueta se quedó la barra de garantías debajo de la portada: natural, sin gluten, empresa familiar, pedido seguro.</p>
+          <div class="art sw"><span><i style="background:#0F2418"></i>#0F2418</span><span><i style="background:#B6E25A"></i>#B6E25A</span><span><i style="background:#244031"></i>#244031</span><span><i style="background:#EEF3E6"></i>#EEF3E6</span><span style="font:900 40px Archivo,sans-serif;font-stretch:72%">AA</span></div>
+        </article>
+        <article class="step" data-go="nu:producto"><span class="num">04</span><h3>Cada producto, su página</h3>
+          <p>Filtros por barras, bites, chips y muesli. Cada producto abre su página con ingredientes, alérgenos y la tabla nutricional, y sugiere otros sabores.</p>
+          <div class="art stack"><span>Filtros</span><span>Valor nutritivo</span><span>Alérgenos</span><span>También te puede gustar</span></div>
+        </article>
+        <article class="step" data-go="nu:pedir"><span class="num">05</span><h3>Pedir sin tarjeta</h3>
+          <p>Un sitio estático no debería guardar datos de tarjeta. El carrito arma el pedido en tres pasos y lo manda por WhatsApp con un número de referencia para pagar por SINPE Móvil. El pago con tarjeta quedó preparado para más adelante.</p>
+          <div class="art flow"><b>Carrito</b><em>→</em><b>Datos de entrega</b><em>→</em><b>WhatsApp</b><em>→</em><b>SINPE</b></div>
+        </article>
+        <article class="step" data-go="nu:historia"><span class="num">06</span><h3>La historia y el celular</h3>
+          <p>La marca nació de una mamá buscando una merienda para sus hijos, y eso ahora se cuenta con su foto y sus palabras. Todo el sitio está pensado primero para el celular.</p>
+          <div class="art phones"><img src="img/nunu-m-hero.webp" alt="Portada en el celular" loading="lazy"><img src="img/nunu-m-tienda.webp" alt="Tienda en el celular" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="end wrap">
   <div class="in">
     <div class="mono" style="color:var(--acc2)">¿Y tu proyecto?</div>
@@ -1201,6 +1359,25 @@ body{margin:0}
   $$('.de-tabs button').forEach(function (b) { b.addEventListener('click', function () { de.tab = b.dataset.de; render(); }); });
   render();
 
+  /* ---------- Nunu Foods ---------- */
+  function nuShow(k) {
+    $$('#nuShots img').forEach(function (i) { i.classList.toggle('on', i.dataset.nu === k); });
+    $$('.nu-tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.nu === k)); });
+  }
+  $$('.nu-tabs button').forEach(function (b) { b.addEventListener('click', function () { nuShow(b.dataset.nu); }); });
+  var ba = $('#ba'), baIn = $('#baIn');
+  if (ba) {
+    var setX = function (v) { ba.style.setProperty('--x', v + '%'); };
+    baIn.addEventListener('input', function () { setX(baIn.value); });
+    /* pequeño gesto al aparecer para que se entienda que se arrastra */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var ioB = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; ioB.disconnect();
+        var t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 1800); var v = 50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k); setX(v.toFixed(1)); baIn.value = v; if (k < 1) requestAnimationFrame(f); })(t0);
+      }, { threshold: .6 });
+      ioB.observe(ba);
+    }
+  }
+
   /* ---------- Movimiento ---------- */
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
@@ -1223,7 +1400,7 @@ body{margin:0}
   });
 
   /* escalonar piezas internas */
-  $$('.flow,.stack,.ways,.sw,.sk,.sk .scr').forEach(function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i); }); });
+  $$('.flow,.stack,.ways,.sw,.sk,.sk .scr,.props,.phones,.diff').forEach(function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i); }); });
   $$('.steps .step, .case-h > *, .end .in > *').forEach(function (el) { el.setAttribute('data-r', ''); });
   $$('.cards').forEach(function (g) { $$('.dz', g).forEach(function (c, i) { c.style.setProperty('--d', (i * 0.14) + 's'); }); });
 
@@ -1239,7 +1416,8 @@ body{margin:0}
     $$('.case').forEach(function (el) { io2.observe(el); });
 
     /* el paso del centro de la pantalla se resalta y mueve la muestra */
-    var tocado = { tk: false, de: false };
+    var tocado = { tk: false, de: false, nu: false };
+    $$('.nu-tabs button').forEach(function (b) { b.addEventListener('click', function () { tocado.nu = true; }); });
     $$('.tk-tabs button').forEach(function (b) { b.addEventListener('click', function () { tocado.tk = true; }); });
     $$('.de-tabs button,#deScreen').forEach(function (b) { b.addEventListener('click', function () { tocado.de = true; }); });
     var wide = matchMedia('(min-width:981px)');
@@ -1252,6 +1430,7 @@ body{margin:0}
         var p = go.split(':');
         if (p[0] === 'tk' && !tocado.tk && tk.tab !== p[1]) { tk.tab = p[1]; tkRender(); }
         if (p[0] === 'de' && !tocado.de && de.tab !== p[1]) { de.tab = p[1]; render(); }
+        if (p[0] === 'nu' && !tocado.nu) nuShow(p[1]);
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
     $$('.steps .step').forEach(function (el) { io3.observe(el); });
@@ -1270,7 +1449,7 @@ body{margin:0}
     var h = document.documentElement.scrollHeight - innerHeight;
     prog.style.setProperty('--sp', h > 0 ? (scrollY / h).toFixed(4) : 0);
     var col = 'var(--acc2)';
-    cases.forEach(function (c) { var r = c.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) col = c.classList.contains('c-tk') ? '#7CE3A2' : '#D83A1E'; });
+    cases.forEach(function (c) { var r = c.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) col = c.classList.contains('c-tk') ? '#7CE3A2' : c.classList.contains('c-nu') ? '#B6E25A' : '#D83A1E'; });
     prog.style.setProperty('--pc', col);
     if (rounds) { var r = rounds.getBoundingClientRect(); var p = (innerHeight * .6 - r.top) / r.height; fill.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3)); }
   }
